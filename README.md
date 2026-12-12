@@ -558,6 +558,10 @@ was opened as the account the step works as, its roles, labels and messages note
 loads or saves found (the loading icon of the list, the request of the action, the toolbar of the text editor, the
 pages of the PDF viewer). The failures of the first runs went back to the browser before the step changed.
 
+## Sponsor
+
+Webship-js, its step packs, Webship Workspace and its plugins are free and open source. If they help your team, please [sponsor Webship](https://webship.co/sponsor). Sponsorship keeps them working with every new release of the platforms they test.
+
 ## License
 
 MIT, see [LICENSE](LICENSE).
