@@ -4,6 +4,10 @@
 
 [![Test](https://github.com/webship/nextcloud-steps/actions/workflows/test.yml/badge.svg)](https://github.com/webship/nextcloud-steps/actions/workflows/test.yml)
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship-js/nextcloud-steps) · [GitHub](https://github.com/webship/nextcloud-steps) · [Issues](https://github.com/webship/nextcloud-steps/issues) · [Releases](https://github.com/webship/nextcloud-steps/releases) · [Docs](https://webship.co/docs/webship-js/2.0.x/nextcloud-step-definitions) · [Webship-js](https://webship.co/docs/webship-js/2.0.x)
+<!-- links:end -->
+
 Cucumber step definitions for testing a Nextcloud file and collaboration server, with
 [webship-js](https://webship.co/docs/webship-js/2.0.x), a BDD browser automation harness built on Playwright and
 Cucumber-js.
@@ -250,8 +254,12 @@ OCS APIs as such (webship-js's own API steps cover them; the pack uses them only
 ## Install
 
 ```bash
-npm install --save-dev @webship-js/nextcloud-steps
+npm install --save-dev webship-js @webship-js/nextcloud-steps
 ```
+
+Then add its steps to `cucumber.js`, after those of webship-js, as in [From nothing to a green run](#from-nothing-to-a-green-run).
+
+In the [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x) (container-based, DDEV by default), the [`@webship.co/workspace-nextcloud`](https://webship.co/docs/webship-workspace/1.0.x/plugins/nextcloud) plugin builds a site and wires this pack into its tests: see [its Install section](https://github.com/webship/workspace-nextcloud#install).
 
 ## How the steps find things and wait
 
@@ -283,6 +291,18 @@ npm install --save-dev @webship-js/nextcloud-steps
   run the suite in the project's container), instead of blaming the scenario.
 - **Failures say what was found.** `The file list does not show "no-such-file.txt". It shows "budget.txt"
   (/apps/files/files).`, `The browser is logged in as user, not as editor ("editor").`, with a hint on where to look.
+
+## Users and roles
+
+The accounts this suite signs in as, each with a real role of Nextcloud (the build makes them with its own tools).
+
+| User | Role in Nextcloud | What they can do |
+| --- | --- | --- |
+| `administrator` | group admin | Everything |
+| `user` | (no group) | Files, shares, settings |
+| `editor` | (no group) | Receives shares from user |
+
+Roles as Nextcloud documents them: https://docs.nextcloud.com/server/latest/admin_manual/configuration_user/user_configuration.html
 
 ## Accounts
 
